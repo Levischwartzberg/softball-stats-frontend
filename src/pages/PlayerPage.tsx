@@ -13,6 +13,8 @@ import {useLazyGetPlayerGameLogsQuery} from "@/store/playerGameLog/playerGameLog
 import PlayerGameLog from "@/components/PlayerGameLog/PlayerGameLog";
 import {useGetYearlyStatsQuery} from "@/store/playerYearlyStats/playerLifetimeStatsApiSlice";
 import PlayerYearlyStatsTable from "@/components/PlayerYearlyStatsTable/PlayerSeasonStatsTable";
+import PlayerYearlyAwards from "@/components/PlayerYearlyAwards/PlayerYearlyAwards";
+import {useGetPlayerYearlyAwardsQuery} from "@/store/playerYearlyAwards/playerYearlyAwardsApiSlice";
 
 const PlayerPage = () => {
 
@@ -24,6 +26,7 @@ const PlayerPage = () => {
     const getPlayerYearlyStatsQuery = useGetYearlyStatsQuery(parseInt(playerId!));
     const getPlayerSeasonStatsQuery = useGetSeasonStatsQuery(parseInt(playerId!));
     const [getPlayerGameLogsTrigger, getPlayerGameLogsQuery] = useLazyGetPlayerGameLogsQuery();
+    const getPlayerYearlyAwardsQuery = useGetPlayerYearlyAwardsQuery(parseInt(playerId!));
 
     const updateSeasonForGameLogs = (seasonId : number) => {
         setSelectedSeasonId(seasonId);
@@ -34,6 +37,10 @@ const PlayerPage = () => {
         <div className="content">
             <AsyncStateWrapper query={getPlayerInfo as QueryState} >
                 <PlayerInfo player={getPlayerInfo.data!} />
+                
+                <AsyncStateWrapper query={getPlayerYearlyAwardsQuery as QueryState} >
+                    <PlayerYearlyAwards awards={getPlayerYearlyAwardsQuery.data!} />
+                </AsyncStateWrapper>
 
                 <AsyncStateWrapper query={getPlayerLifetimeStatsQuery as QueryState} >
                     <h3>
