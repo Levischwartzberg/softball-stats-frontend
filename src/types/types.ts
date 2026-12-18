@@ -227,4 +227,10 @@ export type ResultRunExpectancy = {
     runExpectancyByResult: { [key in AtBatResult]: number }
 }
 
+export type YearlyPlayerAward = {
+    player : Player,
+    award : string,
+    year : number
+}
+
 
